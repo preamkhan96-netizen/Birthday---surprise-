@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Birthday Surprise 🎂</title>
+<style>
+*{box-sizing:border-box} body{margin:0;min-height:100vh;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:linear-gradient(135deg,#ffd6e7,#d9e8ff,#e8d8ff);display:flex;align-items:center;justify-content:center;overflow:hidden;color:#4a3655}
+.card{width:min(92vw,520px);min-height:680px;padding:28px 22px;border-radius:32px;background:rgba(255,255,255,.72);backdrop-filter:blur(12px);box-shadow:0 20px 70px rgba(80,50,100,.18);text-align:center;position:relative;overflow:hidden}
+h1{font-size:34px;margin:12px 0 8px}.sub{font-size:16px;opacity:.8;margin-bottom:22px}.screen{display:none;animation:pop .6s ease}.screen.active{display:block}@keyframes pop{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+button{border:0;border-radius:999px;padding:13px 22px;font-size:16px;font-weight:700;background:#ff79aa;color:white;box-shadow:0 8px 20px #ff79aa55;cursor:pointer;margin:8px}
+.name{font-weight:800;color:#e95791}.cake{font-size:110px;margin:30px 0 10px;filter:drop-shadow(0 12px 10px #0001)}.flame{display:inline-block;animation:flicker .45s infinite alternate}@keyframes flicker{to{transform:scale(1.12) translateY(-3px)}}
+.message{font-size:20px;line-height:1.55;margin:18px auto;max-width:420px}.small{font-size:14px;opacity:.7}.heart{position:absolute;font-size:22px;animation:float 5s linear infinite;bottom:-40px}@keyframes float{to{transform:translateY(-800px) rotate(360deg);opacity:0}}
+.confetti{position:absolute;top:-20px;width:9px;height:15px;animation:fall 3s linear forwards}@keyframes fall{to{transform:translateY(760px) rotate(720deg)}}
+input{padding:13px 18px;border:2px solid #ffd0e1;border-radius:999px;outline:0;text-align:center;font-size:16px;width:75%;background:white}
+</style>
+</head>
+<body>
+<div class="card" id="card">
+  <div class="screen active" id="s1">
+    <div style="font-size:70px">🎁</div>
+    <h1>A little surprise for <span class="name" id="name1">you</span> 💗</h1>
+    <p class="sub">Someone made this tiny birthday world just for you...</p>
+    <input id="nameInput" placeholder="Enter your name" maxlength="30">
+    <br><button onclick="start()">Open Surprise ✨</button>
+  </div>
+
+  <div class="screen" id="s2">
+    <div style="font-size:60px">🌸✨🌸</div>
+    <h1>Happy Birthday, <span class="name" id="name2">cutie</span>! 🎂</h1>
+    <p class="message">May your smile stay this beautiful, your days become brighter, and every little dream find its way to you. 💕</p>
+    <button onclick="next(3)">There's more… 💌</button>
+  </div>
+
+  <div class="screen" id="s3">
+    <div class="cake"><span class="flame">🕯️</span>🎂<span class="flame">🕯️</span></div>
+    <h1>Make a wish! 🌟</h1>
+    <p class="message">Take a deep breath and tap the button to blow out the candles. 🥹</p>
+    <button onclick="blow()">Blow the Candles 💨</button>
+    <p class="small" id="blowText"></p>
+  </div>
+
+  <div class="screen" id="s4">
+    <div class="cake">🎂🔪</div>
+    <h1>Yayyy! 🎉</h1>
+    <p class="message">Now it's time to cut the cake! 🍰<br>One piece for you… and one giant piece of happiness for your whole year. 💗</p>
+    <button onclick="cutCake()">Cut the Cake 🎂</button>
+  </div>
+
+  <div class="screen" id="s5">
+    <div style="font-size:80px">🥳💖🎈</div>
+    <h1>One last thing…</h1>
+    <p class="message">You deserve beautiful moments, genuine laughter, peaceful days and people who make you feel truly special.</p>
+    <p class="message"><b>Happy Birthday once again! 💕</b></p>
+    <button onclick="next(6)">Final Surprise 💝</button>
+  </div>
+
+  <div class="screen" id="s6">
+    <div style="font-size:90px">💖</div>
+    <h1>Keep smiling! 🌷</h1>
+    <p class="message">No matter how this year goes, I hope it gives you countless reasons to smile.</p>
+    <p class="message">✨ Stay happy. Stay awesome. Stay you. ✨</p>
+    <p class="small">Made with lots of good wishes 🎀</p>
+  </div>
+</div>
+<script>
+let person="you";
+function start(){person=(document.getElementById('nameInput').value||'you').trim();document.getElementById('name1').textContent=person;document.getElementById('name2').textContent=person;next(2)}
+function next(n){document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));document.getElementById('s'+n).classList.add('active');}
+function blow(){document.querySelectorAll('.flame').forEach(x=>x.textContent='💨');document.getElementById('blowText').textContent='Wish locked in! ✨';setTimeout(()=>next(4),1200)}
+function cutCake(){confetti();setTimeout(()=>next(5),900)}
+function confetti(){for(let i=0;i<70;i++){let e=document.createElement('i');e.className='confetti';e.style.left=Math.random()*100+'%';e.style.animationDelay=Math.random()*.5+'s';e.style.transform='rotate('+Math.random()*360+'deg)';e.style.background=['#ff79aa','#8fc7ff','#ffd166','#b99cff','#7ee0c0'][Math.floor(Math.random()*5)];document.getElementById('card').appendChild(e);setTimeout(()=>e.remove(),3500)}}
+setInterval(()=>{let h=document.createElement('span');h.className='heart';h.textContent=['💗','💕','✨','🌸'][Math.floor(Math.random()*4)];h.style.left=Math.random()*100+'%';h.style.animationDuration=(4+Math.random()*3)+'s';document.getElementById('card').appendChild(h);setTimeout(()=>h.remove(),7000)},700);
+</script>
+</body>
+</html>
